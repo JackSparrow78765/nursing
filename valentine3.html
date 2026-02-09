@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nursing Valentine 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    @keyframes fadeIn { from {opacity:0; transform:scale(0.95);} to {opacity:1; transform:scale(1);} }
+    .fade { animation: fadeIn 0.6s ease-out; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- React and ReactDOM from CDN -->
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+<script>
+const { useState } = React;
+
+// Updated NO phrases
+const NURSING_QUESTIONS = [
+  "Think again 😌",
+  "I’ll help you in lab 🧪",
+  "Please make my day 🥺",
+  "I’ll help you survive clinicals… even the 6am ones 😅",
+  "Don’t say no, nurse 😭",
+  "I’ll bring snacks during study nights 🍫",
+  "You’ll fail nursing without me 😜",
+  "Last chance… say yes 💖"
+];
+
+function FloatingHearts() {
+  const hearts = Array.from({ length: 15 });
+  return React.createElement(React.Fragment, null,
+    hearts.map((_, i) => 
+      React.createElement("div", {
+        key: i,
+        className: "heart",
+        style: {
+          left: Math.random() * 100 + "px",
+          fontSize: 20 + Math.random() * 30 + "px",
+          animationDuration: (4 + Math.random() * 4) + "s"
+        }
+      }, "💖")
+    )
+  );
+}
+
+function App() {
+  const [noClicks, setNoClicks] = useState(0);
+  const [isValentine, setIsValentine] = useState(false);
+  const yesSize = Math.min(noClicks * 20 + 16, 60);
+
+  const firstImg = "https://media.tenor.com/VIChDQ6ejRQAAAAj/jumping-bear-hearts-no-png.gif";
+  const secondImg = "https://media.tenor.com/f1xnRxTRxLAAAAAj/bears-with-kisses-bg.gif";
+
+  return React.createElement("div", {
+    className: "fade",
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      height: "100vh",
+      textAlign: "center",
+      background: "linear-gradient(135deg,#ff9ec4,#ffd1dc)",
+      overflow: "hidden",
+      position: "relative"
+    }
+  },
+    React.createElement(FloatingHearts),
+    !isValentine ? React.createElement(React.Fragment, null,
+      React.createElement("img", { src: firstImg, style:{marginBottom:"20px"} }),
+      React.createElement("div", { style:{color:"white", fontSize:"20px", marginBottom:"20px", textShadow:"0 0 8px #ff6fa8"} },
+        "I’ll help you study for every nursing exam 📚", React.createElement("br"),
+        "I’ll be your favourite lab partner — no swapping allowed 😉", React.createElement("br"),
+        "I’ll help you survive clinicals… even the 6am ones 😅", React.createElement("br"),
+        "I’ll take your vitals, but you already make my heart race ❤️", React.createElement("br"),
+        "I’ll help you practice manual BP until we’re both pros 💪", React.createElement("br"),
+        "I’ll remind you to hydrate — nurse’s orders 💧", React.createElement("br"),
+        "I’ll bring snacks during long study nights 🍫", React.createElement("br"),
+        "I’ll help you with care plans, even the annoying ones 😌"
+      ),
+      React.createElement("h1", { style:{color:"white", textShadow:"0 0 10px #ff6fa8"} }, "Will you be my Valentine? 💘"),
+      React.createElement("div", null,
+        React.createElement("button", {
+          onClick: () => setIsValentine(true),
+          style: { fontSize: yesSize+"px", margin:"10px", padding:"10px 20px", backgroundColor:"green", color:"white", border:"none", borderRadius:"5px", cursor:"pointer"}
+        }, "Yes"),
+        React.createElement("button", {
+          onClick: () => setNoClicks(noClicks+1),
+          style: { fontSize:"16px", margin:"10px", padding:"10px 20px", backgroundColor:"red", color:"white", border:"none", borderRadius:"5px", cursor:"pointer"}
+        }, NURSING_QUESTIONS[Math.min(noClicks, NURSING_QUESTIONS.length-1)])
+      )
+    ) : React.createElement(React.Fragment, null,
+      React.createElement("img", { src: secondImg }),
+      React.createElement("div", { style:{fontSize:"48px", color:"white", fontWeight:"bold", marginTop:"20px", textShadow:"0 0 10px pink"} }, "Yay!!! 💖🎉"),
+      React.createElement("p", { style:{fontSize:"24px", color:"white", marginTop:"10px"} }, "You just made my whole day.")
+    )
+  );
+}
+
+// Render the app
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+</script>
+</body>
+</html>
